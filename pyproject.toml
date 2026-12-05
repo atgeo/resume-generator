@@ -1,0 +1,9 @@
+[project]
+name = "resume-generator"
+version = "0.1.0"
+description = "Render a LaTeX résumé from Jinja templates"
+requires-python = ">=3.15"
+dependencies = [
+    "jinja2>=3.1.6",
+    "pyyaml>=6.0.4",
+]

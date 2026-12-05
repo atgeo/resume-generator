@@ -1,0 +1,87 @@
+% !TeX program = lualatex
+%! Author = << header.name|latex >>
+%! Date = 2026-12-04
+
+% Preamble
+\documentclass[11pt]{article}
+
+% Packages
+\usepackage[a4paper, margin=2cm]{geometry}
+\usepackage{fontspec}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+    pdfauthor={<< header.name|latex >>},
+    pdftitle={Resume - << header.name|latex >>},
+    pdflang={en},
+    pdfpagemode=UseNone
+}
+
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Crimson Pro}
+\newfontface\fontMedium{Crimson Pro Medium}
+
+\setlist[itemize]{
+    label=-,
+    leftmargin=1.2em,
+    nosep,
+    itemsep=0.2em
+}
+
+\setlength{\parindent}{0pt}
+\raggedright
+\linespread{1.4}
+
+\newlength{\afterheaderskip}
+\setlength{\afterheaderskip}{2em}
+\newlength{\beforesectionskip}
+\setlength{\beforesectionskip}{1.5em}
+\newlength{\aftertitleskip}
+\setlength{\aftertitleskip}{0.5em}
+\newlength{\betweenjobskip}
+\setlength{\betweenjobskip}{1.5em}
+\newlength{\beforelistskip}
+\setlength{\beforelistskip}{0.5em}
+\newcounter{cvsection}
+\newcommand{\sectiontitle}[1]{%
+    \par\addvspace{\beforesectionskip}%
+    \phantomsection
+    \stepcounter{cvsection}%
+    \pdfbookmark[0]{#1}{cvsection.\thecvsection}%
+    \noindent{\textbf{\large\MakeUppercase{#1}}}\par
+    \vspace{\aftertitleskip}%
+}
+
+\newcommand{\job}[5]{%
+    \noindent
+    {\fontMedium
+        #1\\
+        #2\\
+        #3 -- #4
+    }
+    \par\vspace{\beforelistskip}%
+    \begin{itemize}
+        #5
+    \end{itemize}
+    \addvspace{\betweenjobskip}%
+}
+
+\newif\ifdisplayPhoto
+<% if settings.displayPhoto -%>
+\displayPhototrue
+<% else -%>
+\displayPhotofalse
+<% endif -%>
+
+% Document
+\begin{document}
+\pagestyle{empty}
+
+    \input{sections/header}
+    \input{sections/summary}
+    \input{sections/experience}
+    \input{sections/education}
+    \input{sections/certifications}
+
+\end{document}

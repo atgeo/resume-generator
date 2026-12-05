@@ -1,0 +1,8 @@
+% !TeX root = ../main.tex
+\sectiontitle{Professional Experience}
+<% for job in experience %>
+\job{<< job.title|latex >>}{<< job.organization|latex >>}{<< job.start|latex >>}{<< job.end|latex >>}{%
+<% for item in job.highlights %>    \item << item|latex >>
+<% endfor -%>
+}
+<% endfor -%>

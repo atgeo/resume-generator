@@ -1,0 +1,9 @@
+% !TeX root = ../main.tex
+\sectiontitle{Education}
+<% for school in education %>
+<< school.degree|latex >>\\
+<< school.institution|latex >>\\
+<< school.start|latex >> – << school.end|latex >>\\
+<% if school.gpa %>GPA: << school.gpa|latex >>
+<% endif -%>
+<% endfor -%>

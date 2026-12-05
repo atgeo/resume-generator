@@ -1,0 +1,26 @@
+% !TeX root = ../main.tex
+\newlength{\headerphoto}
+\setlength{\headerphoto}{2.8cm}
+\noindent
+\ifdisplayPhoto
+    \begin{minipage}[c]{\dimexpr\linewidth-\headerphoto-1em\relax}
+\else
+    \begin{minipage}[c]{\linewidth}
+\fi
+    {\linespread{1}\LARGE\MakeUppercase{<< header.name|latex >>}\par}
+    \nointerlineskip
+    \vspace{0.5em}
+    \noindent\rule{\linewidth}{0.75pt}
+
+    << header.phone|latex >> • << header.email|latex >> • << header.address|latex >>
+\end{minipage}%
+\ifdisplayPhoto
+    \hfill
+    \smash{%
+        \begin{minipage}[c]{\headerphoto}
+            \includegraphics[width=\linewidth]{../graphics/photo.jpeg}
+        \end{minipage}%
+    }
+\fi
+
+\par\addvspace{\afterheaderskip}
